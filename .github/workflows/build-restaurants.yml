@@ -15,6 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Overture places (P-42; if this fails the build uses OpenStreetMap only)
+        continue-on-error: true
+        run: |
+          pip install overturemaps duckdb
+          python overture.py
       - run: node build.mjs
       - name: Publish
         run: |
